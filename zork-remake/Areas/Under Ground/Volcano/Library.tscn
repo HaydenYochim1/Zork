@@ -5,6 +5,7 @@
 [ext_resource type="TileSet" uid="uid://dv4s8iusgx7ra" path="res://Assets/Main Tile Set.tres" id="2_pe7ew"]
 [ext_resource type="PackedScene" uid="uid://cjxeg83xd36sy" path="res://Objects/Player.tscn" id="3_yqkh4"]
 [ext_resource type="PackedScene" uid="uid://df86u7a214rg2" path="res://Objects/MovingCamera.tscn" id="4_dwoy1"]
+[ext_resource type="PackedScene" uid="uid://bfkcesxh65oc" path="res://Objects/portal.tscn" id="6_aj7dj"]
 
 [node name="Node2D" type="Node2D" unique_id=629608632]
 script = ExtResource("1_dd3bc")
@@ -18,9 +19,16 @@ tile_set = ExtResource("2_pe7ew")
 script = ExtResource("2_ortrv")
 
 [node name="Player" parent="." unique_id=1235451594 instance=ExtResource("3_yqkh4")]
+position = Vector2(-7, -106)
 
 [node name="Camera" parent="." unique_id=1694891149 node_paths=PackedStringArray("player") instance=ExtResource("4_dwoy1")]
 position = Vector2(575, 325)
 player = NodePath("../Player")
 upper_left_bound = Vector2(-10000, -10000)
 lower_right_bound = Vector2(10000, 10000)
+
+[node name="Volcano" parent="." unique_id=608531790 instance=ExtResource("6_aj7dj")]
+position = Vector2(-1, -167)
+next_scene_path = "uid://bfx0wn3bm7fb1"
+spawn_player_at = Vector2(1600, 813)
+size = Vector2(100, 20)
