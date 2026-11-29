@@ -4,23 +4,17 @@ class_name Player extends CharacterBody2D
 @export var accel := 2000.0
 @export var friction := 2000.0
 
-signal data_done_loading
 # I feel like we will eventually need a variable to prevent moving
 # for when your in the inventory for example. 
 var can_move = true
 
+# prevents enemies from inflicting damage every single frame
+var in_iframes = false
+var itime: float
+
 func _ready() -> void:
-	self.global_position = Global.player_initial_map_position # set the players pos on scene load5
-	#if FileAccess.file_exists("user://savedata.tres"):
-		#Global.start("user://savedata.tres")
-	#else:
-		#Global.start()
-		#Global.room_data[get_tree().current_scene.scene_file_path].load_data_from_scene(get_tree().current_scene)
-		#print("no save file, loadbing")
-	#
-	#data_done_loading.connect(get_node("../ItemManager").remove_items)
-	#data_done_loading.emit()
-	
+	if Global.inventory != null:
+		global_position = Global.player_initial_map_position # set the players pos on scene load5
 	
 		
 func _physics_process(delta: float) -> void:
@@ -39,12 +33,23 @@ func _physics_process(delta: float) -> void:
 			
 	move_and_slide()
 	
-	# for testing saving functionality
-	if Input.is_action_pressed("test_save"):
-		Global.save("user://savedata.tres", get_tree().current_scene.scene_file_path)
-	if Input.is_action_pressed("test_load"):
-		Global.player_initial_map_position = Vector2(0, 0)
-		if FileAccess.file_exists("user://savedata.tres"):
-			get_tree().change_scene_to_file(Global.start("user://savedata.tres"))
+	# blink if just took damage
+	if in_iframes:
+		itime += delta
+		
+		if int(100 * itime) % 10 < 5 :
+			hide()
 		else:
-			get_tree().change_scene_to_file(Global.start())
+			show()
+			
+		if itime >= 3.0:
+			in_iframes = false
+			show()
+
+func _on_hurt_box_area_entered(area: Area2D):
+	if in_iframes:
+		return
+	#TODO: Check if area entered is enemy damage box
+	Global.player_health -= 1
+	in_iframes = true
+	itime = 0.0

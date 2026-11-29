@@ -1,26 +1,36 @@
-extends CanvasLayer
+extends Resource
 
-@onready var item_list: ItemList = $PanelContainer/ItemList
-@export var player: CharacterBody2D
+class_name Inventory
 
-func _input(event):
-	if event.is_action_pressed("inventory"):
-		visible = not visible
-		player.can_move = not visible
-		refresh()
-	
-	if event.is_action_pressed("Drop"):
-		refresh()
-	
-	
-func refresh():
-	if player == null:
-		return
+signal updated
+
+@export var slots: Array[InventorySlot]
+
+func _init():
+	for i in range(15):
+		slots.append(InventorySlot.new())
 		
-	var inventory_array = Global.inventoryArray
+func insert(item: ItemResource):
+	for i in range(slots.size()):
+		if !slots[i].item:
+			slots[i].item = item
+			break
+
+	updated.emit()
 	
-	item_list.clear()
+func remove_slot(inventory_slot: InventorySlot):
+	var index = slots.find(inventory_slot)
+	if index < 0: return
 	
-	for item in inventory_array.inventory:
-		item_list.add_item(item.name)
-		
+	slots[index] = InventorySlot.new()
+	updated.emit()
+
+func remove_item_at_index(idx):
+	slots[idx] = InventorySlot.new()
+	
+func insert_slot(idx, inventory_slot: InventorySlot):
+	var old_idx = slots.find(inventory_slot)
+	remove_item_at_index(old_idx)
+	
+	slots[idx] = inventory_slot
+	updated.emit()

@@ -4,4 +4,6 @@ class_name DataSaver extends Resource
 
 @export var current_scene_path: String 
 
-@export var inventory: InventoryArray
+@export var inventory: Inventory
+
+@export var player_health: int
