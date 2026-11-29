@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dc7mdh5im22l8" path="res://Code/ItemManager.gd" id="3_ii620"]
 [ext_resource type="PackedScene" uid="uid://df86u7a214rg2" path="res://Objects/MovingCamera.tscn" id="5_5vt0l"]
 [ext_resource type="PackedScene" uid="uid://cjxeg83xd36sy" path="res://Objects/Player.tscn" id="5_vn4pe"]
+[ext_resource type="PackedScene" uid="uid://bfkcesxh65oc" path="res://Objects/portal.tscn" id="6_ii620"]
 
 [node name="FrigidRiverNorth" type="Node2D" unique_id=120118173]
 script = ExtResource("1_5vt0l")
@@ -25,9 +26,24 @@ tile_set = ExtResource("1_1l8bn")
 script = ExtResource("3_ii620")
 
 [node name="Player" parent="." unique_id=1235451594 instance=ExtResource("5_vn4pe")]
+position = Vector2(-104, -3)
 
 [node name="Camera" parent="." unique_id=1694891149 node_paths=PackedStringArray("player") instance=ExtResource("5_5vt0l")]
 position = Vector2(575, 325)
 player = NodePath("../Player")
 upper_left_bound = Vector2(-1536, -2432)
 lower_right_bound = Vector2(7104, 3392)
+
+[node name="Ancient Chasm" parent="." unique_id=608531790 instance=ExtResource("6_ii620")]
+position = Vector2(5195, 4349)
+size = Vector2(20, 100)
+
+[node name="Rainbow\'s End" parent="." unique_id=595800301 instance=ExtResource("6_ii620")]
+position = Vector2(5612, 8991)
+size = Vector2(120, 120)
+
+[node name="Flood Control Dam" parent="." unique_id=1161202624 instance=ExtResource("6_ii620")]
+position = Vector2(-175, -2)
+next_scene_path = "uid://c7k2eumnue0jy"
+spawn_player_at = Vector2(919, 405)
+size = Vector2(20, 100)
