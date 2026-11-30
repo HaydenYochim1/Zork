@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://df86u7a214rg2" path="res://Objects/MovingCamera.tscn" id="7_0dbe5"]
 [ext_resource type="PackedScene" uid="uid://bdp8dwy6iids" path="res://Objects/speaking_scroll.tscn" id="7_s3e07"]
 [ext_resource type="Texture2D" uid="uid://wnc88poe0ain" path="res://Assets/speaking_scroll_sprite.png" id="8_wlrsk"]
+[ext_resource type="PackedScene" uid="uid://u8n2ajdl2vbi" path="res://Objects/lantern.tscn" id="9_a6jie"]
+[ext_resource type="Texture2D" uid="uid://drcqq8nt3vnv4" path="res://Assets/lantern.png" id="10_3lo7s"]
 
 [node name="WhiteHouse" type="Node2D" unique_id=411999557]
 script = ExtResource("1_0dbe5")
@@ -19,8 +21,8 @@ tile_set = ExtResource("1_cr2e3")
 rendering_quadrant_size = 32
 physics_quadrant_size = 32
 
-[node name="Player" parent="." unique_id=1235451594 groups=["player"] instance=ExtResource("4_jfpr3")]
-position = Vector2(615, 310)
+[node name="Player" parent="." unique_id=1235451594 instance=ExtResource("4_jfpr3")]
+position = Vector2(638, 315)
 
 [node name="Portal [front door]" parent="." unique_id=608531790 instance=ExtResource("2_6crwy")]
 position = Vector2(270, 325)
@@ -72,3 +74,7 @@ position = Vector2(544, 96)
 texture = ExtResource("8_wlrsk")
 id = 1
 image_path = "res://Assets/speaking_scroll_sprite.png"
+
+[node name="Lantern" parent="." unique_id=1997080813 instance=ExtResource("9_a6jie")]
+position = Vector2(728, 61)
+texture = ExtResource("10_3lo7s")
