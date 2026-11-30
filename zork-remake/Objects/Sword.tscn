@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://brctt8gneadmr"]
+
+[ext_resource type="Script" uid="uid://gw6ds2yfrpu0" path="res://Objects/Sword.gd" id="1_drbbv"]
+[ext_resource type="Texture2D" uid="uid://btrd6d5speoh3" path="res://Assets/sword.png" id="2_05w30"]
+[ext_resource type="Script" uid="uid://bygbn3hwka6qj" path="res://Objects/health_component.gd" id="3_wh8p5"]
+[ext_resource type="Script" uid="uid://degnuspcmolkq" path="res://Objects/hit_box_component.gd" id="4_o6xhn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1sea3"]
+size = Vector2(33, 32.5)
+
+[node name="Sword" type="Node2D" unique_id=189445632]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=772145124]
+script = ExtResource("1_drbbv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1237537123]
+position = Vector2(206, 88)
+shape = SubResource("RectangleShape2D_1sea3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Area2D" unique_id=219846224]
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=1297480812]
+position = Vector2(200, 94)
+texture = ExtResource("2_05w30")
+flip_h = true
+
+[node name="HealthComponent" type="Node2D" parent="Area2D" unique_id=1453848801]
+script = ExtResource("3_wh8p5")
+MAX_HEALTH = null
+
+[node name="HitBoxComponent" type="Area2D" parent="Area2D" unique_id=748123974 node_paths=PackedStringArray("sprite")]
+script = ExtResource("4_o6xhn")
+sprite = NodePath("../CollisionShape2D")
