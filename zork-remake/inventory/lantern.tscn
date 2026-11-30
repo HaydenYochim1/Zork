@@ -16,6 +16,7 @@ fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 
 [node name="Lantern" type="Sprite2D" unique_id=1587201646]
+scale = Vector2(2, 2)
 texture = ExtResource("1_bv4fc")
 script = ExtResource("2_bv4fc")
 id = 2
@@ -23,5 +24,6 @@ image_path = "res://icon.svg"
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1623673844]
 color = Color(0.95686275, 0.78039217, 0.38431373, 1)
+energy = 2.5
 texture = SubResource("GradientTexture2D_pcuty")
 texture_scale = 3.0

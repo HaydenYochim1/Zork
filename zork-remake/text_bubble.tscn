@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://b71gembt1ijn8"]
+
+[ext_resource type="Texture2D" path="res://Assets/text_bubble.png" id="1_j0576"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bo3s3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_87vmk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n08fb"]
+
+[node name="TextBubble" type="Node2D" unique_id=1183152205]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=515452943]
+texture_filter = 1
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_j0576")
+
+[node name="LineEdit" type="LineEdit" parent="." unique_id=270425281]
+offset_left = 4.25
+offset_top = 11.0
+offset_right = 64.75
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_uneditable_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_bo3s3")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_87vmk")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_n08fb")

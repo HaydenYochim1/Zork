@@ -29,9 +29,9 @@ shape = SubResource("RectangleShape2D_pcuty")
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1409550244]
 color = Color(0.9243825, 0.7957385, 0.59571606, 1)
-energy = 0.75
+energy = 0.5
 texture = ExtResource("2_yk4ok")
-texture_scale = 5.55
+texture_scale = 1.5
 script = ExtResource("3_gijnf")
 
 [connection signal="area_entered" from="HurtBox" to="." method="_on_hurt_box_area_entered"]

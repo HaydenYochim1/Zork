@@ -57,8 +57,11 @@ player = NodePath("../Player")
 upper_left_bound = Vector2(-1408, -960)
 lower_right_bound = Vector2(384, 1280)
 
-[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=523618825]
-color = Color(0, 0, 0, 1)
+[node name="Lantern" parent="." unique_id=1587201646 groups=["player"] instance=ExtResource("7_5iatl")]
+position = Vector2(0, -119)
 
-[node name="Lantern" parent="." unique_id=1587201646 instance=ExtResource("7_5iatl")]
-position = Vector2(-31, -135)
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=523618825]
+modulate = Color(0, 0, 0, 1)
+self_modulate = Color(0, 0, 0, 1)
+z_index = 2
+color = Color(0, 0, 0, 1)

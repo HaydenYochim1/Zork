@@ -7,6 +7,7 @@ visible = false
 script = ExtResource("1_pohso")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1583333041]
+top_level = true
 custom_minimum_size = Vector2(950, 447)
 anchors_preset = 8
 anchor_left = 0.5
