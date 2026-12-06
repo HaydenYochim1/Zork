@@ -3,4 +3,4 @@ extends Item
 class_name SpeakingScroll
 
 func use():
-	print("speaking")
+	Events.scroll_used.emit()

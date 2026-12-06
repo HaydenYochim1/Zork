@@ -56,7 +56,7 @@ func close():
 	is_open = false
 	player.can_move = true
 	
-func _input(event):
+func _unhandled_input(event):
 	if is_open and event.is_action_pressed("drop"):
 		drop_hovered_item()
 	

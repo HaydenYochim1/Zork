@@ -12,13 +12,34 @@ var can_move = true
 var in_iframes = false
 var itime: float
 
+const TEXT_BUBBLE = preload("res://Objects/text_bubble.tscn")
+var bubble: Control = null
+
 func _ready() -> void:
 	if Global.inventory != null:
 		global_position = Global.player_initial_map_position # set the players pos on scene load5
 	
-		
-func _physics_process(delta: float) -> void:
+	Events.scroll_used.connect(_on_scroll_used)
+
+func _on_scroll_used() -> void:
+	if is_instance_valid(bubble):
+		return	
 	
+	bubble = TEXT_BUBBLE.instantiate()
+	add_child(bubble)
+	bubble.position = Vector2(30, -80)
+	can_move = false
+	bubble.submitted.connect(_on_bubble_submitted)
+	bubble.tree_exited.connect(_on_bubble_closed)
+	
+func _on_bubble_submitted(text: String) -> void:
+	print("player said: ", text)	
+
+func _on_bubble_closed() -> void:
+	can_move = true
+	bubble = null
+
+func _physics_process(delta: float) -> void:
 	if not can_move:
 		velocity = Vector2.ZERO	
 		move_and_slide()

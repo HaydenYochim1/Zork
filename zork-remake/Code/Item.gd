@@ -21,7 +21,7 @@ func _ready() -> void:
 	texture = ImageTexture.create_from_image(img)
 	scale = Vector2(64, 64)/texture.get_size()
 
-func _input(event: InputEvent):
+func _unhandled_input(event: InputEvent):
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
 		if get_rect().has_point(get_local_mouse_position()):
 			if vis:

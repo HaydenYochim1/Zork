@@ -74,7 +74,6 @@ lower_right_bound = Vector2(1088, 704)
 [node name="SpeakingScroll" parent="." unique_id=157950035 instance=ExtResource("7_s3e07")]
 position = Vector2(544, 96)
 texture = ExtResource("8_wlrsk")
-id = 1
 image_path = "res://Assets/speaking_scroll_sprite.png"
 
 [node name="TrophyCase" parent="." unique_id=1690325298 instance=ExtResource("9_wlrsk")]
