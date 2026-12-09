@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://wq4a0ntib737"]
+
+[ext_resource type="Texture2D" uid="uid://gh07jgotojx6" path="res://icon.svg" id="1_gssuu"]
+[ext_resource type="Script" uid="uid://bru7th0h71lqu" path="res://visible_on_screen_notifier_2d.gd" id="2_67gy2"]
+[ext_resource type="Script" uid="uid://bkslox02evonr" path="res://area_2d.gd" id="3_uebnh"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1sea3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uvqyy"]
+
+[node name="Monster" type="RigidBody2D" unique_id=2009284330]
+physics_material_override = SubResource("PhysicsMaterial_1sea3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=893234310]
+texture = ExtResource("1_gssuu")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1219929697]
+script = ExtResource("2_67gy2")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=312370011]
+script = ExtResource("3_uebnh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=439307106]
+scale = Vector2(8, 8)
+shape = SubResource("CircleShape2D_uvqyy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=625609634]
+scale = Vector2(8, 8)
+shape = SubResource("CircleShape2D_uvqyy")
