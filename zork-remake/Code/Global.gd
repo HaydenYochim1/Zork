@@ -22,6 +22,9 @@ var room_data: Dictionary = {}
 var inventory: Inventory
 var player_health: int
 
+# keep track of trophies put in case
+var collected_trophies: Array[ItemResource]
+
 func start(path: String = "") -> String:
 	# if no path, start new save file by initializing room_data
 	if path == "":
@@ -41,6 +44,7 @@ func start(path: String = "") -> String:
 		room_data = save_data.rooms
 		inventory = save_data.inventory
 		player_health = save_data.player_health
+		collected_trophies = save_data.collected_trophies
 		return save_data.current_scene_path
 	
 func initialize_room_data(path: String):
@@ -63,4 +67,5 @@ func save(save_path: String, scene_path: String) -> void:
 	save_data.rooms = room_data
 	save_data.inventory = inventory
 	save_data.player_health = player_health
+	save_data.collected_trophies = collected_trophies
 	ResourceSaver.save(save_data, save_path)

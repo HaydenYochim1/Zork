@@ -46,7 +46,7 @@ var item_names: Dictionary = {
 	116: "Bag of Coins",
 	117: "Silver Chalice"
 }
-
+	
 func load_items() -> void:
 	var root_path = get_tree().current_scene.scene_file_path
 	if !(root_path in Global.room_data.keys()):

@@ -20,6 +20,7 @@ func _input(event):
 			if item_to_use is Trophy:
 				inventory.remove_slot(selected_slot)
 			item_to_use.use()
+			Global.room_data[get_tree().current_scene.scene_file_path].on_item_use(item_to_use.id)
 	
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode in range(KEY_1, KEY_6):
