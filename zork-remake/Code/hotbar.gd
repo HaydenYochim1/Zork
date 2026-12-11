@@ -11,8 +11,12 @@ func _input(event):
 		var selected_slot = inventory.slots[selected + find_offset()]
 		if selected_slot.item:
 			var itemmanager = get_node("../ItemManager")
-			var item_to_use = itemmanager.items[selected_slot.item.id]
+			var item_to_use = itemmanager.items[selected_slot.item.id].duplicate(DUPLICATE_SCRIPTS)
+				
 			get_tree().current_scene.add_child(item_to_use)
+			if !item_to_use.valid_use():
+				item_to_use.queue_free()
+				return
 			if item_to_use is Trophy:
 				inventory.remove_slot(selected_slot)
 			item_to_use.use()
@@ -25,8 +29,8 @@ func _input(event):
 
 func startup() -> void:
 	inventory = Global.inventory
-	update()
 	slots = get_children()
+	update()
 	inventory.updated.connect(update)
 
 

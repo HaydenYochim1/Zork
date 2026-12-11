@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://y2ernlfqdu4y"
+path="res://.godot/imported/diamond.png-d2216529ef49e94bda2c221982dfab9a.image"
+
+[deps]
+
+source_file="res://Assets/diamond.png"
+dest_files=["res://.godot/imported/diamond.png-d2216529ef49e94bda2c221982dfab9a.image"]
+
+[params]
+

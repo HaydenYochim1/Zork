@@ -6,6 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://cjxeg83xd36sy" path="res://Objects/Player.tscn" id="3_bf3yh"]
 [ext_resource type="Script" uid="uid://dc7mdh5im22l8" path="res://Code/ItemManager.gd" id="4_n3ybo"]
 [ext_resource type="PackedScene" uid="uid://df86u7a214rg2" path="res://Objects/MovingCamera.tscn" id="6_1keg5"]
+[ext_resource type="Texture2D" uid="uid://cqgxj54knd4n1" path="res://Assets/clockwork_canary.png" id="7_w4okb"]
+[ext_resource type="Script" uid="uid://clp2akdy0b45e" path="res://Code/Trophy.gd" id="8_31uae"]
+[ext_resource type="Texture2D" uid="uid://ln7jbjee23s1" path="res://Assets/brass_bauble.png" id="9_euyff"]
 
 [node name="WhiteHouseOutside" type="Node2D" unique_id=56631326]
 script = ExtResource("1_s00r0")
@@ -36,3 +39,17 @@ position = Vector2(575, 325)
 player = NodePath("../Player")
 upper_left_bound = Vector2(-384, -1536)
 lower_right_bound = Vector2(2240, 832)
+
+[node name="ClockworkCanary" type="Sprite2D" parent="." unique_id=838290085]
+position = Vector2(1184, -992)
+texture = ExtResource("7_w4okb")
+script = ExtResource("8_31uae")
+id = 102
+image_path = "res://Assets/clockwork_canary.png"
+
+[node name="BrassBauble" type="Sprite2D" parent="." unique_id=911227664]
+position = Vector2(992, -1024)
+texture = ExtResource("9_euyff")
+script = ExtResource("8_31uae")
+id = 101
+image_path = "res://Assets/brass_bauble.png"

@@ -102,7 +102,7 @@ func drop_hovered_item():
 		
 		var item = inventory.slots[i].item
 		inventory.remove_slot(inventory.slots[i])
-		var drop = get_node("../ItemManager").items[item.id]
+		var drop = get_node("../ItemManager").items[item.id].duplicate(DUPLICATE_SCRIPTS)
 		drop.id = item.id
 		drop.global_position = player.global_position + Vector2(60, 0)
 		Global.room_data[get_tree().current_scene.scene_file_path].on_item_drop(drop.id, drop.global_position)
