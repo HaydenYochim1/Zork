@@ -8,8 +8,21 @@ var playerPosition
 @onready var player = get_tree().get_first_node_in_group("Player")
 var target := Vector2(self.position.x, self.position.y)
 
+@export var lowLimX = 100
+@export var upLimX = 100
+@export var lowLimY = 100
+@export var upLimY = 100
+
+var center = Vector2(self.position.x, self.position.y)
+
 var angle
 
+var can_move = true
+
+var in_iframes = false
+var itime: float
+
+var health = 3
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -28,26 +41,52 @@ func _process(delta: float) -> void:
 	
 	
 	#idle movement
-	var random = randi() % 400
+	var random = randi() % 300
 	if random == 1:
 		choose_new_target()
-	rotation = angle
-	get_parent().rotation = angle
+	#rotation = angle
+	#get_parent().rotation = angle
+	look_at(target - self.position)
 	
+	if in_iframes:
+		itime += delta
+		
+		if int(100 * itime) % 10 < 5 :
+			get_parent().hide()
+		else:
+			get_parent().show()
+			
+		if itime >= 3.0:
+			in_iframes = false
+			get_parent().show()
 	
 	#player.global_position
 	
 	
-	
+func _on_hurt_box_area_entered(area: Area2D):
+	if in_iframes:
+		return
+	#TODO: Check if area entered is enemy damage box
+	health -= 1
+	in_iframes = true
+	itime = 0.0
+
 #Idle motion
 func choose_new_target() -> void:
 	var randx = (randi() % 10 - 5) * (speed / 10)
 	var randy = (randi() % 10 - 5) * (speed / 10)
-	target = global_position + Vector2(randx, randy)
 	
-	angle = Vector2(target.y,target.x).angle() - Vector2(self.position.x, self.position.y).angle()
+	var candidate =  global_position + Vector2(randx, randy)
+	
+	#see if new target location is inside boundary. Circle from orign
+	if (candidate.x > (center.x - lowLimX) || candidate.x < (center.x + upLimX) || candidate.y > (center.y - lowLimY) || candidate.y < (center.y + upLimY)) :
+		target = candidate
+	else:
+		candidate = null
+	
+	angle = (Vector2(target.y,target.x) - Vector2(self.position.x, self.position.y)).angle()
 	print(angle)
-	rotation = angle
-	get_parent().rotation = angle
+	#rotation = angle
+	#get_parent().rotation = angle
 	#print(angle_rad)
 	#print(rad_to_deg(angle_rad))
