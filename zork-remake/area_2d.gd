@@ -7,9 +7,12 @@ var playerPosition
 #@onready var player = get_node("../Player")
 @onready var player = get_tree().get_first_node_in_group("Player")
 var target = Vector2(self.position.x, self.position.y)
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	screen_size = get_viewport_rect().size
+
+	choose_new_target()
 	pass # Replace with function body.
 
 
@@ -18,21 +21,16 @@ func _process(delta: float) -> void:
 	self.global_position = self.global_position
 	
 	get_parent().global_position = get_parent().global_position.move_toward(target, speed * delta)
+	self.global_position = global_position.move_toward(target, speed * delta)
 	
+	#idle movement
+	var random = randi() % 400
+	if random == 1:
+		choose_new_target()
 	
-	choose_new_target()
 	#player.global_position
-	
 #Idle motion
 func choose_new_target() -> void:
-	OS.delay_msec(1000)
-	var direction = randi() % 4
-	match direction:
-		0:
-			target = global_position + Vector2(200, 0)
-		1:
-			target = global_position + Vector2(-200, 0)
-		2:
-			target = global_position + Vector2(0, 200)
-		3:
-			target = global_position + Vector2(0, -200)
+	var randx = (randi() % 10 - 5) * (speed / 10)
+	var randy = (randi() % 10 - 5) * (speed / 10)
+	target = global_position + Vector2(randx, randy)
