@@ -45,8 +45,9 @@ func choose_new_target() -> void:
 	var randy = (randi() % 10 - 5) * (speed / 10)
 	target = global_position + Vector2(randx, randy)
 	
-	angle = (target - self.position).angle()
-	angle = rad_to_deg(angle)
+	angle = Vector2(target.y,target.x).angle() - Vector2(self.position.x, self.position.y).angle()
 	print(angle)
+	rotation = angle
+	get_parent().rotation = angle
 	#print(angle_rad)
 	#print(rad_to_deg(angle_rad))
