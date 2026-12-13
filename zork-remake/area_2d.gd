@@ -24,6 +24,10 @@ var itime: float
 
 var health = 3
 
+@onready var sprite: AnimatedSprite2D = $"../AnimatedSprite2D"
+var facing := "down"
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	screen_size = get_viewport_rect().size
@@ -35,6 +39,8 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	self.global_position = self.global_position
+	
+	update_animation(target - get_parent().global_position)
 	
 	get_parent().global_position = get_parent().global_position.move_toward(target, speed * delta)
 	self.global_position = global_position.move_toward(target, speed * delta)
@@ -90,3 +96,15 @@ func choose_new_target() -> void:
 	#get_parent().rotation = angle
 	#print(angle_rad)
 	#print(rad_to_deg(angle_rad))
+	
+func update_animation(dir: Vector2) -> void:
+	if dir.length() > 2.0:
+		if abs(dir.x) > abs(dir.y):
+			facing = "right" if dir.x > 0 else "left"
+		else:
+			facing = "down" if dir.y > 0 else "up"
+		sprite.play("walk_" + facing)
+	else:
+		sprite.animation = "walk_" + facing
+		sprite.stop()
+		sprite.frame = 1
