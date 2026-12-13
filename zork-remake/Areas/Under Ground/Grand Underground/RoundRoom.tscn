@@ -34,9 +34,6 @@ position = Vector2(1312, 448)
 [node name="Well_LoadingZone" parent="." unique_id=733262929 instance=ExtResource("5_54umg")]
 position = Vector2(3488, 1984)
 
-[node name="LivingDead" parent="." unique_id=1233122729 instance=ExtResource("5_54umg")]
-position = Vector2(4384, 704)
-
 [node name="Portal [Deep Canyon]" parent="." unique_id=608531790 instance=ExtResource("6_yj33q")]
 position = Vector2(1279, -1078)
 next_scene_path = "uid://c7p2ypsqph7at"
@@ -57,3 +54,9 @@ size = Vector2(20, 100)
 
 [node name="ItemManager" type="Node2D" parent="." unique_id=1046353003]
 script = ExtResource("7_r1d1c")
+
+[node name="Portal [EndGame]" parent="." unique_id=120686827 instance=ExtResource("6_yj33q")]
+position = Vector2(4416, 704)
+next_scene_path = "uid://bun52mrngq7h0"
+spawn_player_at = Vector2(-448, 160)
+size = Vector2(32, 128)
