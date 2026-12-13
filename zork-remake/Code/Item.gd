@@ -11,6 +11,10 @@ var inventory_position = Vector2.ZERO
 
 @export var image_path: String
 
+func _enter_tree():
+	print("ENTER TREE: ", get_path(), " id: ", id)
+	print_stack()
+
 func _init(ipath := image_path):
 	image_path = ipath
 
@@ -40,6 +44,8 @@ func _input(event: InputEvent):
 				item_res.name = name
 				item_res.id = id
 				item_res.texture = texture
+				print("PICKUP by node: ", get_instance_id(), " at ", global_position)
+				print("PICKUP by node: ", get_path())
 				Global.inventory.insert(item_res)
 				Global.room_data[get_tree().current_scene.scene_file_path].on_item_pickup(id)
 				queue_free()

@@ -7,6 +7,7 @@ var slots: Array
 @onready var item_stack_gui_class = preload("res://inventory/item_stack_gui.tscn")
 @onready var hotbar: HBoxContainer
 @onready var item: Item
+const LANTERN_SCENE = preload("res://inventory/lantern.tscn")
 
 
 var item_in_hand: ItemStackGUI
@@ -102,7 +103,8 @@ func drop_hovered_item():
 		
 		var item = inventory.slots[i].item
 		inventory.remove_slot(inventory.slots[i])
-		var drop = get_node("../ItemManager").items[item.id]
+		var manager = get_node("../ItemManager")
+		var drop = LANTERN_SCENE.instantiate() if item.id == 2 else manager.items[item.id]
 		drop.id = item.id
 		drop.global_position = player.global_position + Vector2(60, 0)
 		get_tree().current_scene.add_child(drop)
