@@ -56,6 +56,11 @@ func put(trophy: ItemResource):
 		view()
 	if (trophies.size() >= 19):
 		print("all trophies collected")
+		var map = get_node("../Ancient Map")
+		if map:
+			map.show()
+		else:
+			print("No map found!")
 
 func _input(event: InputEvent):
 	if !player:

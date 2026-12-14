@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bgrhtbg2v10f7"]
+
+[ext_resource type="Script" uid="uid://c7x3ssi34ethp" path="res://Code/text_bubble.gd" id="1_sgwvu"]
+[ext_resource type="Texture2D" uid="uid://s8ic3mqp6tsd" path="res://Assets/text_bubble.png" id="2_j0nsh"]
+[ext_resource type="FontFile" uid="uid://dqdj81133p6yw" path="res://Assets/monogram.ttf" id="3_iy1kx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pcuty"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kcs2s"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wesp3"]
+
+[node name="TextBubble" type="Control" unique_id=1806799011]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_sgwvu")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1990075968]
+texture_filter = 1
+layout_mode = 0
+offset_right = 96.0
+offset_bottom = 48.0
+texture = ExtResource("2_j0nsh")
+patch_margin_left = 8
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 8
+
+[node name="LineEdit" type="LineEdit" parent="." unique_id=635204900]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 90.0
+offset_bottom = 39.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/caret_color = Color(0, 0, 0, 1)
+theme_override_constants/caret_width = 1
+theme_override_fonts/font = ExtResource("3_iy1kx")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_pcuty")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_kcs2s")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_wesp3")
+max_length = 14
+caret_blink = true
