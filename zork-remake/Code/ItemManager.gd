@@ -22,7 +22,7 @@ var items: Dictionary = {
 	115: Trophy.new("res://Assets/emerald.png"),
 	116: Trophy.new("res://Assets/coin_bag.png"),
 	117: Trophy.new("res://Assets/silver_chalice.png"),
-	200: AncientMap.new("res://Assets/ancient_map.png")
+	200: AncientMap.new("res://Assets/ancient_map.png"),
 	118: Trophy.new("res://Assets/jeweled_egg.png"),
 	119: Trophy.new("res://Assets/crystal_skull.png")
 }
@@ -48,7 +48,7 @@ var item_names: Dictionary = {
 	115: "Large Emerald",
 	116: "Bag of Coins",
 	117: "Silver Chalice",
-	200: "Ancient Map"
+	200: "Ancient Map",
 	118: "Jewel-Encrusted Egg",
 	119: "Crystal Skull"
 }

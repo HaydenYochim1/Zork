@@ -20,6 +20,7 @@ rendering_quadrant_size = 32
 physics_quadrant_size = 32
 
 [node name="Player" parent="." unique_id=1235451594 instance=ExtResource("3_tof7q")]
+z_index = 1
 position = Vector2(128, -247)
 
 [node name="Camera" type="Camera2D" parent="." unique_id=1750336691 node_paths=PackedStringArray("player")]

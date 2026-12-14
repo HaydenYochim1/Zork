@@ -57,6 +57,7 @@ rendering_quadrant_size = 32
 physics_quadrant_size = 32
 
 [node name="Player" parent="." unique_id=1235451594 instance=ExtResource("3_ibj4r")]
+z_index = 1
 position = Vector2(239, 422)
 
 [node name="ItemLoader" type="Node2D" parent="." unique_id=1026533301]
