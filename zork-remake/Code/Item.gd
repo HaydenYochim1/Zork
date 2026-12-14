@@ -48,7 +48,7 @@ func _input(event: InputEvent):
 				print("PICKUP by node: ", get_path())
 				Global.inventory.insert(item_res)
 				Global.room_data[get_tree().current_scene.scene_file_path].on_item_pickup(id)
-				queue_free()
+				get_parent().remove_child(self)
 	
 func on_drop(coords: Vector2) -> void:
 	Global.room_data[get_tree().current_scene.scene_file_path].on_item_drop(id, coords)
@@ -99,3 +99,6 @@ func _process(delta: float) -> void:
 		global_position = global_position.move_toward(target_position, move_speed * delta)
 	if global_position.is_equal_approx(target_position):
 		is_moving = false
+		
+func valid_use() -> bool:
+	return true

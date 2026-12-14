@@ -107,7 +107,9 @@ func drop_hovered_item():
 		var drop = LANTERN_SCENE.instantiate() if item.id == 2 else manager.items[item.id]
 		drop.id = item.id
 		drop.global_position = player.global_position + Vector2(60, 0)
+		Global.room_data[get_tree().current_scene.scene_file_path].on_item_drop(drop.id, drop.global_position)
 		get_tree().current_scene.add_child(drop)
+		print(Global.room_data[get_tree().current_scene.scene_file_path].items_in_room)
 		
 		return
 

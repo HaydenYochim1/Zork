@@ -5,16 +5,54 @@ const LANTERN_SCENE = preload("res://inventory/lantern.tscn")
 # all items and their id's will be stored in here
 var items: Dictionary = {
 	0: Item.new("res://Assets/item_placeholder.jpg"),
-	1: SpeakingScroll.new("res://Assets/speaking_scroll_sprite.png"),
 	2: LANTERN_SCENE.instantiate()
+	1: SpeakingScroll.new("res://Assets/speaking_scroll_sprite.png"),
+	10: Trophy.new("res://Assets/trophy_placeholder.png"),
+	101: Trophy.new("res://Assets/brass_bauble.png"),
+	102: Trophy.new("res://Assets/clockwork_canary.png"),
+	103: Trophy.new("res://Assets/painting.png"),
+	104: Trophy.new("res://Assets/crystal_trident.png"),
+	105: Trophy.new("res://Assets/trunk_o_jewels.png"),
+	106: Trophy.new("res://Assets/jade_figurine.png"),
+	107: Trophy.new("res://Assets/saphire_bracelet.png"),
+	108: Trophy.new("res://Assets/platinum_bar.png"),
+	109: Trophy.new("res://Assets/gold_coffin.png"),
+	110: Trophy.new("res://Assets/Egyptian_scepter.png"),
+	111: Trophy.new("res://Assets/diamond.png"),
+	112: Trophy.new("res://Assets/crystal_skull.png"),
+	113: Trophy.new("res://Assets/pot_o_gold.png"),
+	114: Trophy.new("res://Assets/jeweled_scarab.png"),
+	115: Trophy.new("res://Assets/emerald.png"),
+	116: Trophy.new("res://Assets/coin_bag.png"),
+	117: Trophy.new("res://Assets/silver_chalice.png")
 }
 
 var item_names: Dictionary = {
 	0: "Placeholder",
 	1: "Speaking Scroll",
 	2: "Lantern"
+	0: "Placeholder",
+	1: "Speaking Scroll",
+	10: "Trophy",
+	101: "Brass Bauble",
+	102: "Clockwork Canary",
+	103: "Beautiful Painting",
+	104: "Crystal Trident",
+	105: "Trunk of Jewels",
+	106: "Jade Figurine",
+	107: "Sapphire Bracelet",
+	108: "Platinum Bar",
+	109: "Gold Coffin",
+	110: "Egyptian Scepter",
+	111: "Huge Diamond",
+	112: "Crystal Skull",
+	113: "Pot of Gold",
+	114: "Jeweled Scarab",
+	115: "Large Emerald",
+	116: "Bag of Coins",
+	117: "Silver Chalice"
 }
-
+	
 func load_items() -> void:
 	var root_path = get_tree().current_scene.scene_file_path
 	if !(root_path in Global.room_data.keys()):
