@@ -11,4 +11,4 @@ class_name DataSaver extends Resource
 @export var collected_trophies: Array[ItemResource]
 
 ## Game-wide flags (flag name -> true).
-@export var flags: Dictionary = {}
+@export var flags: Dictionary
