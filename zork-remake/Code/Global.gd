@@ -19,7 +19,7 @@ var player_initial_facing_direction = PlayerFacingDecrection.NORTH
 # Flags:
 # ---------------------------------------------------------------------------
 signal flag_changed(flag_name: String, value: bool)
-var flags: Dictionary = {}
+var flags: Dictionary
 
 ## Turns a flag on (or off if value is false).
 func set_flag(flag_name: String, value: bool = true) -> void:
@@ -91,6 +91,7 @@ func start(path: String = "") -> String:
 		inventory = save_data.inventory
 		player_health = save_data.player_health
 		collected_trophies = save_data.collected_trophies
+		flags = save_data.flags
 		return save_data.current_scene_path
 	
 func initialize_room_data(path: String):
@@ -114,4 +115,5 @@ func save(save_path: String, scene_path: String) -> void:
 	save_data.inventory = inventory
 	save_data.player_health = player_health
 	save_data.collected_trophies = collected_trophies
+	save_data.flags = flags
 	ResourceSaver.save(save_data, save_path)
