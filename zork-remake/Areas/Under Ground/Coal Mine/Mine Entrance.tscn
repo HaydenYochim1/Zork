@@ -72,3 +72,6 @@ script = ExtResource("7_d77m6")
 id = 106
 image_path = "res://Assets/jade_figurine.png"
 metadata/_custom_type_script = "uid://clp2akdy0b45e"
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1701096482]
+color = Color(0, 0, 0, 1)

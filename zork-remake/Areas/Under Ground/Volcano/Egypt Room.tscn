@@ -68,6 +68,9 @@ player = NodePath("../Player")
 upper_left_bound = Vector2(-512, -320)
 lower_right_bound = Vector2(576, 576)
 
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=988786566]
+color = Color(0, 0, 0, 1)
+
 [node name="Gold Coffin" type="Sprite2D" parent="." unique_id=64477593]
 position = Vector2(-64, 32)
 texture = SubResource("ImageTexture_cmtsp")

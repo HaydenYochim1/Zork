@@ -44,6 +44,9 @@ size = Vector2(100, 20)
 [node name="ItemManager" type="Node2D" parent="." unique_id=222018105]
 script = ExtResource("6_aq5we")
 
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=401511006]
+color = Color(0, 0, 0, 1)
+
 [node name="Painting" type="Sprite2D" parent="." unique_id=173292360]
 position = Vector2(-192, 608)
 texture = ExtResource("7_1glnj")

@@ -6,7 +6,10 @@
 [ext_resource type="PackedScene" uid="uid://cjxeg83xd36sy" path="res://Objects/Player.tscn" id="4_jfpr3"]
 [ext_resource type="Script" uid="uid://dc7mdh5im22l8" path="res://Code/ItemManager.gd" id="6_qtswm"]
 [ext_resource type="PackedScene" uid="uid://df86u7a214rg2" path="res://Objects/MovingCamera.tscn" id="7_0dbe5"]
-[ext_resource type="PackedScene" uid="uid://bdp8dwy6iids" path="res://Items/speaking_scroll.tscn" id="7_s3e07"]
+[ext_resource type="PackedScene" uid="uid://bdp8dwy6iids" path="res://Objects/speaking_scroll.tscn" id="7_s3e07"]
+[ext_resource type="Texture2D" uid="uid://wnc88poe0ain" path="res://Assets/speaking_scroll_sprite.png" id="8_wlrsk"]
+[ext_resource type="PackedScene" uid="uid://u8n2ajdl2vbi" path="res://Objects/lantern.tscn" id="9_a6jie"]
+[ext_resource type="Texture2D" uid="uid://drcqq8nt3vnv4" path="res://Assets/lantern.png" id="10_3lo7s"]
 [ext_resource type="PackedScene" uid="uid://iob3pm3wq7mb" path="res://Objects/TrophyCase.tscn" id="9_wlrsk"]
 [ext_resource type="Texture2D" uid="uid://cq8jda8br2hs5" path="res://Assets/trophycaseGUI.png" id="10_a6jie"]
 
@@ -33,7 +36,7 @@ rendering_quadrant_size = 32
 physics_quadrant_size = 32
 
 [node name="Player" parent="." unique_id=1235451594 instance=ExtResource("4_jfpr3")]
-position = Vector2(615, 310)
+position = Vector2(638, 315)
 
 [node name="Portal [front door]" parent="." unique_id=608531790 instance=ExtResource("2_6crwy")]
 position = Vector2(270, 325)
@@ -94,3 +97,7 @@ z_index = 100
 position = Vector2(437, -104)
 scale = Vector2(1.2, 1.2)
 texture = ExtResource("10_a6jie")
+
+[node name="Lantern" parent="." unique_id=1997080813 instance=ExtResource("9_a6jie")]
+position = Vector2(728, 61)
+texture = ExtResource("10_3lo7s")

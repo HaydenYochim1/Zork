@@ -1,8 +1,11 @@
 class_name ItemManager extends Node2D
 
+const LANTERN_SCENE = preload("res://inventory/lantern.tscn")
+
 # all items and their id's will be stored in here
 var items: Dictionary = {
 	0: Item.new("res://Assets/item_placeholder.jpg"),
+	2: LANTERN_SCENE.instantiate()
 	1: SpeakingScroll.new("res://Assets/speaking_scroll_sprite.png"),
 	10: Trophy.new("res://Assets/trophy_placeholder.png"),
 	101: Trophy.new("res://Assets/brass_bauble.png"),
@@ -25,6 +28,9 @@ var items: Dictionary = {
 }
 
 var item_names: Dictionary = {
+	0: "Placeh`older",
+	1: "Speaking Scroll",
+	2: "Lantern"
 	0: "Placeholder",
 	1: "Speaking Scroll",
 	10: "Trophy",

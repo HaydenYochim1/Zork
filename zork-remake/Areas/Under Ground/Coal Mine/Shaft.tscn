@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cjxeg83xd36sy" path="res://Objects/Player.tscn" id="3_2jaq1"]
 [ext_resource type="Script" uid="uid://dc7mdh5im22l8" path="res://Code/ItemManager.gd" id="5_5iatl"]
 [ext_resource type="PackedScene" uid="uid://df86u7a214rg2" path="res://Objects/MovingCamera.tscn" id="6_vbvao"]
+[ext_resource type="PackedScene" uid="uid://x1ax7bdujn04" path="res://inventory/lantern.tscn" id="7_5iatl"]
 [ext_resource type="Script" uid="uid://clp2akdy0b45e" path="res://Code/Trophy.gd" id="7_5iatl"]
 
 [sub_resource type="Image" id="Image_ig2m4"]
@@ -76,3 +77,12 @@ script = ExtResource("7_5iatl")
 id = 107
 image_path = "res://Assets/saphire_bracelet.png"
 metadata/_custom_type_script = "uid://clp2akdy0b45e"
+
+[node name="Lantern" parent="." unique_id=1587201646 groups=["player"] instance=ExtResource("7_5iatl")]
+position = Vector2(0, -119)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=523618825]
+modulate = Color(0, 0, 0, 1)
+self_modulate = Color(0, 0, 0, 1)
+z_index = 2
+color = Color(0, 0, 0, 1)

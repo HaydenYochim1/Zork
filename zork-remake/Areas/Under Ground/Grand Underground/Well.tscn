@@ -37,6 +37,9 @@ lower_right_bound = Vector2(1280, 320)
 [node name="ItemManager" type="Node2D" parent="." unique_id=1191754173]
 script = ExtResource("6_vd5ol")
 
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1170770488]
+color = Color(0, 0, 0, 1)
+
 [node name="Trophy" type="Sprite2D" parent="." unique_id=1609642602]
 position = Vector2(768, -768)
 texture = SubResource("ImageTexture_xy7ib")

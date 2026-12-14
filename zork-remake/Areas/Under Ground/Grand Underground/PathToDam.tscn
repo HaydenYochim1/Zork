@@ -60,6 +60,9 @@ size = Vector2(20, 100)
 script = ExtResource("6_v3ibu")
 metadata/_custom_type_script = "uid://dc7mdh5im22l8"
 
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=227103182]
+color = Color(0, 0, 0, 1)
+
 [node name="PlatinumBar" type="Sprite2D" parent="." unique_id=1474330875]
 position = Vector2(809.99994, -546.5)
 scale = Vector2(2, 2)

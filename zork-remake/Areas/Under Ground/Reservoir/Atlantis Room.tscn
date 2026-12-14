@@ -52,6 +52,9 @@ player = NodePath("../Player")
 upper_left_bound = Vector2(-384, -320)
 lower_right_bound = Vector2(640, 960)
 
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=492634094]
+color = Color(0, 0, 0, 1)
+
 [node name="Trophy" type="Sprite2D" parent="." unique_id=1324001459]
 position = Vector2(-288, 160)
 texture = SubResource("ImageTexture_fsw52")

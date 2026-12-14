@@ -45,6 +45,8 @@ func _physics_process(delta: float) -> void:
 		if itime >= 3.0:
 			in_iframes = false
 			show()
+func toggle_light():
+	$PointLight2D.visible = !$PointLight2D.visible
 
 func _on_hurt_box_area_entered(area: Area2D):
 	if in_iframes:
