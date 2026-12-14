@@ -22,8 +22,9 @@ var room_data: Dictionary = {}
 var inventory: Inventory
 var player_health: int
 
-# keep track of trophies put in case
+# keep track of trophies put in case, map use afterwards
 var collected_trophies: Array[ItemResource]
+var map_in_use: bool
 
 func start(path: String = "") -> String:
 	# if no path, start new save file by initializing room_data
@@ -36,6 +37,7 @@ func start(path: String = "") -> String:
 		player_health = 3
 		
 		initialize_room_data("res://Areas/")
+		map_in_use = false
 		
 		return "res://Areas/Above Ground/ White House Outside.tscn"
 	# if there is a path, load save data into room_data

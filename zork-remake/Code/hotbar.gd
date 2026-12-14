@@ -19,6 +19,8 @@ func _input(event):
 				return
 			if item_to_use is Trophy:
 				inventory.remove_slot(selected_slot)
+				item_to_use.id = selected_slot.item.id
+				
 			item_to_use.use()
 			Global.room_data[get_tree().current_scene.scene_file_path].on_item_use(item_to_use.id)
 	
