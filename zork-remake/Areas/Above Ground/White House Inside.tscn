@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://iob3pm3wq7mb" path="res://Objects/TrophyCase.tscn" id="9_wlrsk"]
 [ext_resource type="Script" uid="uid://b54fka71wse0w" path="res://Code/ancient_map.gd" id="10_3lo7s"]
 [ext_resource type="Texture2D" uid="uid://cq8jda8br2hs5" path="res://Assets/trophycaseGUI.png" id="10_a6jie"]
+[ext_resource type="PackedScene" uid="uid://c7ro6vn3jlb1e" path="res://Objects/Arrow.tscn" id="10_y07ab"]
 
 [sub_resource type="Image" id="Image_y07ab"]
 data = {
@@ -46,6 +47,7 @@ rendering_quadrant_size = 32
 physics_quadrant_size = 32
 
 [node name="Player" parent="." unique_id=1235451594 instance=ExtResource("4_jfpr3")]
+z_index = 1
 position = Vector2(615, 310)
 
 [node name="Portal [front door]" parent="." unique_id=608531790 instance=ExtResource("2_6crwy")]
@@ -104,7 +106,7 @@ position = Vector2(434, 467)
 
 [node name="TrophyCaseGUI" type="Sprite2D" parent="TrophyCase" unique_id=2073624887]
 z_index = 100
-position = Vector2(437, -104)
+position = Vector2(931, -154)
 scale = Vector2(1.2, 1.2)
 texture = ExtResource("10_a6jie")
 
@@ -116,3 +118,7 @@ script = ExtResource("10_3lo7s")
 id = 200
 image_path = "res://Assets/ancient_map.png"
 metadata/_custom_type_script = "uid://b54fka71wse0w"
+
+[node name="Arrow" parent="." unique_id=730602057 instance=ExtResource("10_y07ab")]
+position = Vector2(913, 450)
+rotation = 1.5762233
