@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://5xut7625jq35" path="res://Objects/LoadingZone.tscn" id="5_54umg"]
 [ext_resource type="PackedScene" uid="uid://bfkcesxh65oc" path="res://Objects/portal.tscn" id="6_yj33q"]
 [ext_resource type="Script" uid="uid://dc7mdh5im22l8" path="res://Code/ItemManager.gd" id="7_r1d1c"]
+[ext_resource type="PackedScene" uid="uid://c7ro6vn3jlb1e" path="res://Objects/Arrow.tscn" id="8_r1d1c"]
 
 [node name="Node2D" type="Node2D" unique_id=690758868]
 script = ExtResource("2_pw6b8")
@@ -19,6 +20,7 @@ rendering_quadrant_size = 32
 physics_quadrant_size = 32
 
 [node name="Player" parent="." unique_id=1235451594 instance=ExtResource("3_tof7q")]
+z_index = 1
 position = Vector2(128, -247)
 
 [node name="Camera" type="Camera2D" parent="." unique_id=1750336691 node_paths=PackedStringArray("player")]
@@ -30,12 +32,6 @@ lower_right_bound = Vector2(4544, 2304)
 
 [node name="TwistyPassages_LoadingZone" parent="." unique_id=970971674 instance=ExtResource("5_54umg")]
 position = Vector2(1312, 448)
-
-[node name="Well_LoadingZone" parent="." unique_id=733262929 instance=ExtResource("5_54umg")]
-position = Vector2(3488, 1984)
-
-[node name="LivingDead" parent="." unique_id=1233122729 instance=ExtResource("5_54umg")]
-position = Vector2(4384, 704)
 
 [node name="Portal [Deep Canyon]" parent="." unique_id=608531790 instance=ExtResource("6_yj33q")]
 position = Vector2(1279, -1078)
@@ -57,3 +53,31 @@ size = Vector2(20, 100)
 
 [node name="ItemManager" type="Node2D" parent="." unique_id=1046353003]
 script = ExtResource("7_r1d1c")
+
+[node name="Portal [EndGame]" parent="." unique_id=120686827 instance=ExtResource("6_yj33q")]
+position = Vector2(4416, 704)
+next_scene_path = "uid://bun52mrngq7h0"
+spawn_player_at = Vector2(-448, 160)
+size = Vector2(32, 128)
+
+[node name="Arrow" parent="." unique_id=730602057 instance=ExtResource("8_r1d1c")]
+position = Vector2(3680, 768)
+rotation = 0.08248923
+uv = PackedVector2Array(96, 0, 32, -64, 32, -32, -64, -32, -64, 32, 32, 32, 32, 64)
+
+[node name="Arrow2" parent="." unique_id=127040834 instance=ExtResource("8_r1d1c")]
+position = Vector2(2272, 64)
+rotation = 0.45485312
+
+[node name="Arrow3" parent="." unique_id=1889718500 instance=ExtResource("8_r1d1c")]
+position = Vector2(672, -256)
+
+[node name="Arrow4" parent="." unique_id=1868294841 instance=ExtResource("8_r1d1c")]
+position = Vector2(1568, -224)
+rotation = 0.36940163
+
+[node name="Portal [Well]" parent="." unique_id=1654625133 instance=ExtResource("6_yj33q")]
+z_index = 1
+position = Vector2(3584, 1984)
+next_scene_path = "uid://b5ixgfsurvofd"
+size = Vector2(64, 64)

@@ -5,6 +5,7 @@ signal after_startup
 signal data_done_loading
 
 func _ready():
+	
 	if (get_node("ItemManager")) == null:
 		print("No item manager!")
 		return
@@ -30,16 +31,22 @@ func _ready():
 	add_child(healthGUI)
 	healthGUI.z_index = 3
 	
-	
-	
 	if FileAccess.file_exists("user://savedata.tres"):
 		Global.start("user://savedata.tres")
+		if Global.room_data[scene_file_path].data_loaded:
+			for n in get_children():
+				if n is Item:
+					n.queue_free()
 		after_startup.emit()
 		if !(scene_file_path in Global.room_data.keys()):
 			print("Warning: this scene is not in the proper location, move it for full functionality!")	
 			return
 	else:
 		Global.start()
+		if Global.room_data[scene_file_path].data_loaded:
+			for n in get_children():
+				if n is Item:
+					n.queue_free()
 		after_startup.emit()
 		if !(scene_file_path in Global.room_data.keys()):
 			print("Warning: this scene is not in the proper location, move it for full functionality!")	

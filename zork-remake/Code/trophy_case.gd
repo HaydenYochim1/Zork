@@ -1,6 +1,6 @@
 extends StaticBody2D
 
-var trophies: Array[ItemResource]
+var trophies: Array[ItemResource] = Global.collected_trophies
 var open: bool
 
 @onready var gui = $TrophyCaseGUI
@@ -48,13 +48,19 @@ func close():
 		trophy.queue_free()
 	
 func put(trophy: ItemResource):
-	#TODO: double check that item is trophy
+	if trophy.id < 101 and trophy.id != 10:
+		return
 	trophies.append(trophy)
 	if open:
 		close()
 		view()
 	if (trophies.size() >= 19):
 		print("all trophies collected")
+		var map = get_node("../Ancient Map")
+		if map:
+			map.show()
+		else:
+			print("No map found!")
 
 func _input(event: InputEvent):
 	if !player:

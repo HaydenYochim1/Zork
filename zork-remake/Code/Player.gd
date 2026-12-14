@@ -71,6 +71,7 @@ func _on_hurt_box_area_entered(area: Area2D):
 	if in_iframes:
 		return
 	#TODO: Check if area entered is enemy damage box
+	return # remove this when enemies are added
 	Global.player_health -= 1
 	in_iframes = true
 	itime = 0.0

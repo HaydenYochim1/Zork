@@ -16,8 +16,7 @@ func _init(ipath := image_path):
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	var img = Image.new()
-	img.load(image_path)
+	var img = load(image_path)
 	texture = ImageTexture.create_from_image(img)
 	scale = Vector2(64, 64)/texture.get_size()
 
@@ -85,3 +84,6 @@ func _process(delta: float) -> void:
 		global_position = global_position.move_toward(target_position, move_speed * delta)
 	if global_position.is_equal_approx(target_position):
 		is_moving = false
+		
+func valid_use() -> bool:
+	return true
