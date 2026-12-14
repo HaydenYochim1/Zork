@@ -11,6 +11,36 @@ var inventory_position = Vector2.ZERO
 
 @export var image_path: String
 
+
+## ------------------------------------------------------------------------------------------
+## ----------------------------------# Flags #-----------------------------------------------
+## ------------------------------------------------------------------------------------------
+@export_group('Flags')
+@export_subgroup('On valid Use')
+
+@export var set_flags_on_valid_use: Array[String] = []
+@export var clear_flags_on_valid_use: Array[String] = []
+
+@export_subgroup('On invalid Use')
+
+@export var set_flags_on_invalid_use: Array[String] = []
+@export var clear_flags_invalid_on_use: Array[String] = []
+
+@export_subgroup('On Pickup')
+
+@export var set_flags_on_pickup: Array[String] = []
+@export var clear_flags_on_pickup: Array[String] = []
+
+@export_subgroup('On Drop')
+
+@export var set_flags_on_drop: Array[String] = []
+@export var clear_flags_on_drop: Array[String] = []
+
+@export_group("") # end group
+
+## ------------------------------------------------------------------------------------------
+
+
 func _init(ipath := image_path):
 	image_path = ipath
 
