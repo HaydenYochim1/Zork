@@ -6,9 +6,9 @@ signal closed
 
 var waiting_action := ""
 var buttons := {}
-
+var keybinds = Keybinds.new()
 func _ready() -> void:
-	for action in Keybinds.REBINDABLE:
+	for action in keybinds.REBINDABLE:
 		var row := HBoxContainer.new()
 
 		var label := Label.new()
@@ -47,20 +47,20 @@ func _assign(action: String, event: InputEvent) -> void:
 	var old_event = old_events[0] if old_events.size() > 0 else null
 
 	# if another action already uses this key, give it our old key
-	for other in Keybinds.REBINDABLE:
+	for other in keybinds.REBINDABLE:
 		if other == action:
 			continue
 		var other_events := InputMap.action_get_events(other)
 		if other_events.size() > 0 and other_events[0].is_match(event):
 			if old_event != null:
-				Keybinds.rebind(other, old_event)
+				keybinds.rebind(other, old_event)
 			else:
 				InputMap.action_erase_events(other)
 
-	Keybinds.rebind(action, event)
+	keybinds.rebind(action, event)
 
 func _refresh_all() -> void:
-	for action in Keybinds.REBINDABLE:
+	for action in keybinds.REBINDABLE:
 		var events := InputMap.action_get_events(action)
 		if events.size() > 0:
 			buttons[action].text = events[0].as_text().replace(" (Physical)", "")
@@ -69,8 +69,8 @@ func _refresh_all() -> void:
 
 func _on_reset() -> void:
 	InputMap.load_from_project_settings()
-	if FileAccess.file_exists(Keybinds.SAVE_PATH):
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(Keybinds.SAVE_PATH))
+	if FileAccess.file_exists(keybinds.SAVE_PATH):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(keybinds.SAVE_PATH))
 	_refresh_all()
 
 func _on_back() -> void:

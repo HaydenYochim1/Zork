@@ -1,4 +1,4 @@
-extends Node
+class_name Keybinds extends Node
 
 const SAVE_PATH := "user://keybinds.cfg"
 
