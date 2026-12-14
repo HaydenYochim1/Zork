@@ -25,23 +25,48 @@ position = Vector2(70.40001, 6.400009)
 scale = Vector2(2.4000006, 2.4000006)
 texture = ExtResource("2_nyj00")
 
+[node name="PointLight2D" type="PointLight2D" parent="AliveHeart2" unique_id=136778783]
+energy = 0.3
+texture = ExtResource("3_wqyi6")
+texture_scale = 0.2
+
 [node name="AliveHeart3" type="Sprite2D" parent="." unique_id=1153860503]
 z_index = 10
 position = Vector2(134.40001, 6.400009)
 scale = Vector2(2.4000006, 2.4000006)
 texture = ExtResource("2_nyj00")
 
+[node name="PointLight2D" type="PointLight2D" parent="AliveHeart3" unique_id=1036520690]
+energy = 0.3
+texture = ExtResource("3_wqyi6")
+texture_scale = 0.2
+
 [node name="DeadHeart" type="Sprite2D" parent="." unique_id=1470685360]
 position = Vector2(6.400009, 6.400009)
 scale = Vector2(2.4000006, 2.4000006)
 texture = ExtResource("3_tampe")
+
+[node name="PointLight2D" type="PointLight2D" parent="DeadHeart" unique_id=1610842808]
+energy = 0.3
+texture = ExtResource("3_wqyi6")
+texture_scale = 0.2
 
 [node name="DeadHeart2" type="Sprite2D" parent="." unique_id=2112723194]
 position = Vector2(70.40001, 6.400009)
 scale = Vector2(2.4000006, 2.4000006)
 texture = ExtResource("3_tampe")
 
+[node name="PointLight2D" type="PointLight2D" parent="DeadHeart2" unique_id=1309478310]
+energy = 0.3
+texture = ExtResource("3_wqyi6")
+texture_scale = 0.2
+
 [node name="DeadHeart3" type="Sprite2D" parent="." unique_id=1197443410]
 position = Vector2(134.40001, 6.400009)
 scale = Vector2(2.4000006, 2.4000006)
 texture = ExtResource("3_tampe")
+
+[node name="PointLight2D" type="PointLight2D" parent="DeadHeart3" unique_id=82135837]
+energy = 0.3
+texture = ExtResource("3_wqyi6")
+texture_scale = 0.2
