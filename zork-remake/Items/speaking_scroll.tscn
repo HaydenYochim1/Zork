@@ -2,5 +2,11 @@
 
 [ext_resource type="Script" uid="uid://cfchnx4xy2i8n" path="res://Code/speaking_scroll_item.gd" id="1_30xwn"]
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_bwd4h"]
+load_path = "res://.godot/imported/speaking_scroll_sprite.png-2ea789ffaf14711b34bb9b27df843846.ctex"
+
 [node name="SpeakingScroll" type="Sprite2D" unique_id=157950035]
+texture_filter = 1
+texture = SubResource("CompressedTexture2D_bwd4h")
 script = ExtResource("1_30xwn")
+id = 1
