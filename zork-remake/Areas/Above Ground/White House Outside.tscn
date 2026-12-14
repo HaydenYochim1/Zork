@@ -75,3 +75,18 @@ texture = SubResource("ImageTexture_31uae")
 script = ExtResource("8_31uae")
 id = 101
 image_path = "res://Assets/brass_bauble.png"
+
+[node name="JeweledEgg" type="Sprite2D" parent="." unique_id=1642272587]
+position = Vector2(1120, -864)
+texture = SubResource("ImageTexture_nkxml")
+script = ExtResource("8_31uae")
+id = 118
+image_path = "res://Assets/jeweled_egg.png"
+metadata/_custom_type_script = "uid://clp2akdy0b45e"
+
+[node name="CrystalSkull" type="Sprite2D" parent="." unique_id=1688337604]
+texture = SubResource("ImageTexture_w4okb")
+script = ExtResource("8_31uae")
+id = 119
+image_path = "res://Assets/crystal_skull.png"
+metadata/_custom_type_script = "uid://clp2akdy0b45e"
