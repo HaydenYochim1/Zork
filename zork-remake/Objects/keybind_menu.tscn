@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://bqiniboer2stq"]
+
+[ext_resource type="FontFile" uid="uid://dqdj81133p6yw" path="res://Assets/monogram.ttf" id="1_kd1jt"]
+[ext_resource type="Script" uid="uid://d3kiq6tc7fgt4" path="res://Code/keybind_menu.gd" id="2_aqfqf"]
+
+[sub_resource type="Theme" id="Theme_0bsxp"]
+default_font = ExtResource("1_kd1jt")
+default_font_size = 16
+
+[node name="KeybindMenu" type="Control" unique_id=2039066890]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_0bsxp")
+script = ExtResource("2_aqfqf")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1415447346]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.54509807)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=2075052817]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=1388893995]
+custom_minimum_size = Vector2(300, 200)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer" unique_id=331870445]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1458808326]
+texture_filter = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_kd1jt")
+theme_override_font_sizes/font_size = 32
+text = "Controls"
+
+[node name="Rows" type="VBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=118448951]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1631037695]
+layout_mode = 2
+
+[node name="ResetButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1427325402]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_kd1jt")
+theme_override_font_sizes/font_size = 32
+text = "Reset to Defaults"
+
+[node name="BackButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=439431154]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_kd1jt")
+theme_override_font_sizes/font_size = 32
+text = "Back"
