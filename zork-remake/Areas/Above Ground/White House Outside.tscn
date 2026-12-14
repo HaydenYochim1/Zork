@@ -54,16 +54,24 @@ tile_set = ExtResource("1_pk8wk")
 
 [node name="Portal [To TLP]" parent="." unique_id=608531790 instance=ExtResource("2_otljg")]
 position = Vector2(1982, -510)
-size = Vector2(90, 90)
+size = Vector2(100, 100)
 
-[node name="Portal [To Inside]" parent="." unique_id=385365747 instance=ExtResource("2_otljg")]
+[node name="Portal [To Inside] Window" parent="." unique_id=385365747 instance=ExtResource("2_otljg")]
 position = Vector2(1020, -65)
 next_scene_path = "uid://bxvlxq4y66u8d"
 spawn_player_at = Vector2(948, 286)
-size = Vector2(32, 120)
+size = Vector2(20, 110)
+
+[node name="Portal [To Inside] front Door" parent="." unique_id=661751199 instance=ExtResource("2_otljg")]
+position = Vector2(303, 60)
+next_scene_path = "uid://bxvlxq4y66u8d"
+spawn_player_at = Vector2(342, 322)
+player_spawn_Direction = 1
+required_flags = Array[String](["WhiteHouse_innerDoorUsed"])
+size = Vector2(20, 100)
 
 [node name="Player" parent="." unique_id=1235451594 instance=ExtResource("3_bf3yh")]
-position = Vector2(-143, 22)
+position = Vector2(-124, -16)
 
 [node name="ItemManager" type="Node2D" parent="." unique_id=1910747641]
 script = ExtResource("4_n3ybo")

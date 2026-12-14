@@ -61,6 +61,9 @@ size = Vector2(20, 100)
 position = Vector2(423, 894)
 player = NodePath("../Player")
 teleport_player_to = Vector2(1553, 260)
+required_flags = null
+set_flags_on_use = null
+clear_flags_on_use = null
 size = Vector2(20, 100)
 
 [node name="Player" parent="." unique_id=1235451594 instance=ExtResource("4_4r7h0")]
