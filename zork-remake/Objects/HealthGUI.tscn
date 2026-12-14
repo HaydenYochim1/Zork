@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bakao542x8o4q" path="res://Code/health_gui.gd" id="1_escwh"]
 [ext_resource type="Texture2D" uid="uid://xi4j85bsimtp" path="res://Assets/alive_heart.png" id="2_nyj00"]
 [ext_resource type="Texture2D" uid="uid://dljxae473vinu" path="res://Assets/dead_heart.png" id="3_tampe"]
+[ext_resource type="Texture2D" uid="uid://b7eurhw02a64j" path="res://Assets/2d_lights_and_shadows_neutral_point_light.webp" id="3_wqyi6"]
 
 [node name="HealthGUI" type="Node2D" unique_id=298311201]
 script = ExtResource("1_escwh")
@@ -12,6 +13,11 @@ z_index = 10
 position = Vector2(6.400009, 6.400009)
 scale = Vector2(2.4000006, 2.4000006)
 texture = ExtResource("2_nyj00")
+
+[node name="PointLight2D" type="PointLight2D" parent="AliveHeart" unique_id=1268164797]
+energy = 0.3
+texture = ExtResource("3_wqyi6")
+texture_scale = 0.2
 
 [node name="AliveHeart2" type="Sprite2D" parent="." unique_id=792017548]
 z_index = 10
