@@ -26,6 +26,6 @@ image_path = "res://icon.svg"
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1623673844]
 enabled = false
 color = Color(0.95686275, 0.78039217, 0.38431373, 1)
-energy = 2.5
+energy = 26.75
 texture = SubResource("GradientTexture2D_pcuty")
 texture_scale = 3.0

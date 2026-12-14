@@ -7,12 +7,15 @@ class_name Player extends CharacterBody2D
 # I feel like we will eventually need a variable to prevent moving
 # for when your in the inventory for example. 
 var can_move = true
-
+var lightDefaultState = false;
 func _ready() -> void:
 	if Global.inventory != null:
 		global_position = Global.player_initial_map_position # set the players pos on scene load5
-	
-		
+	if (!lightDefaultState):
+		$PointLight2D.visible = false
+		print(lightDefaultState)
+	else:
+		$PointLight2D.visible = true
 func _physics_process(delta: float) -> void:
 	
 	if not can_move:
@@ -30,3 +33,5 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 func toggle_light():
 	$PointLight2D.visible = !$PointLight2D.visible
+	lightDefaultState = !lightDefaultState
+	print(lightDefaultState)
