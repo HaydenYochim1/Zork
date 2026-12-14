@@ -11,7 +11,6 @@ size = Vector2(37, 62)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pcuty"]
 size = Vector2(92, 86)
 
-[node name="Player" type="CharacterBody2D" unique_id=1235451594 groups=["player"]]
 [sub_resource type="AtlasTexture" id="AtlasTexture_yk4ok"]
 atlas = ExtResource("2_n6db0")
 region = Rect2(0, 0, 32, 32)

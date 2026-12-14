@@ -3,12 +3,12 @@ extends Item
 class_name Lantern
 
 var point_light: PointLight2D
-var player = (Engine.get_main_loop() as SceneTree).get_first_node_in_group("player")
+var player: Player
 func _ready():
 	return
 	
 func use() -> void:
-	var player = (Engine.get_main_loop() as SceneTree).get_first_node_in_group("player")
+	var player = get_node("../Player")
 	player.toggle_light()
 	if player == null:
 		push_warning("No node in group 'player'")

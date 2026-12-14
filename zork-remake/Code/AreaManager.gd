@@ -44,6 +44,7 @@ func _ready():
 	else:
 		Global.start()
 		if Global.room_data[scene_file_path].data_loaded:
+			print("removing")
 			for n in get_children():
 				if n is Item:
 					n.queue_free()
