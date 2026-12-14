@@ -12,6 +12,36 @@ var can_move = true
 var in_iframes = false
 var itime: float
 
+const KEYBIND_MENU = preload("res://Objects/keybind_menu.tscn")
+
+var keybind_layer: CanvasLayer = null
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause"):
+		toggle_keybind_menu()
+		get_viewport().set_input_as_handled()
+
+func toggle_keybind_menu() -> void:
+	# already open: close it
+	if keybind_layer != null:
+		keybind_layer.queue_free()
+		keybind_layer = null
+		can_move = true
+		return
+
+	keybind_layer = CanvasLayer.new()
+	keybind_layer.layer = 100
+	var menu = KEYBIND_MENU.instantiate()
+	keybind_layer.add_child(menu)
+	add_child(keybind_layer)
+	can_move = false
+
+	menu.closed.connect(func():
+		keybind_layer.queue_free()
+		keybind_layer = null
+		can_move = true
+	)
+
 func _ready() -> void:
 	if Global.inventory != null:
 		global_position = Global.player_initial_map_position # set the players pos on scene load5
