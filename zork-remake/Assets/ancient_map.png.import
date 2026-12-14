@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://b684jxqynd22h"
+path="res://.godot/imported/ancient_map.png-f6e7b93587b5048f7fd3aa566495287c.image"
+
+[deps]
+
+source_file="res://Assets/ancient_map.png"
+dest_files=["res://.godot/imported/ancient_map.png-f6e7b93587b5048f7fd3aa566495287c.image"]
+
+[params]
+

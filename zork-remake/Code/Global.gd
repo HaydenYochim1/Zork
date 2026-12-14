@@ -6,11 +6,55 @@ enum PlayerFacingDecrection {
 	SOUTH = 2,
 	WEST = 3
 }
+
+
+
 var defult_player_spawn:= Vector2.ZERO
 
 # The players spwan location and facing direction in the map when loaded.
 var player_initial_map_position = Vector2(defult_player_spawn) #TODO: have this update to the last player posision in the save file and if new save, update to spwaning pos.
 var player_initial_facing_direction = PlayerFacingDecrection.NORTH
+
+# ---------------------------------------------------------------------------
+# Flags:
+# ---------------------------------------------------------------------------
+signal flag_changed(flag_name: String, value: bool)
+var flags: Dictionary = {}
+
+## Turns a flag on (or off if value is false).
+func set_flag(flag_name: String, value: bool = true) -> void:
+	
+	# if null or empty void
+	if flag_name == "": 
+		return
+		
+	# Check if true
+	var was_set := flags.has(flag_name)
+	if value:
+		flags[flag_name] = true
+	else:
+		flags.erase(flag_name)
+	if was_set != value:
+		flag_changed.emit(flag_name, value)
+
+## Turns a flag off.
+func clear_flag(flag_name: String) -> void:
+	set_flag(flag_name, false)
+
+## True if the flag is currently on.
+func has_flag(flag_name: String) -> bool:
+	return flags.has(flag_name)
+
+## True only if EVERY flag in the list is on. An empty list returns true.
+func has_all_flags(flag_names: Array) -> bool:
+	for flag_name in flag_names:
+		if not flags.has(flag_name):
+			return false
+	return true
+	
+# ---------------------------------------------------------------------------
+# Saving / loading
+# ---------------------------------------------------------------------------
 
 # TODO: Remove var loading_zone_id below when it has been deprocated fully.
 var loading_zone_id: int = -1
@@ -22,8 +66,9 @@ var room_data: Dictionary = {}
 var inventory: Inventory
 var player_health: int
 
-# keep track of trophies put in case
+# keep track of trophies put in case, map use afterwards
 var collected_trophies: Array[ItemResource]
+var map_in_use: bool
 
 func start(path: String = "") -> String:
 	# if no path, start new save file by initializing room_data
@@ -36,6 +81,7 @@ func start(path: String = "") -> String:
 		player_health = 3
 		
 		initialize_room_data("res://Areas/")
+		map_in_use = false
 		
 		return "res://Areas/Above Ground/ White House Outside.tscn"
 	# if there is a path, load save data into room_data

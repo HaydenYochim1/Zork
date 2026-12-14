@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c7ro6vn3jlb1e"]
+
+[ext_resource type="Script" uid="uid://vpf0r5txxwev" path="res://Code/arrow.gd" id="1_15gro"]
+
+[node name="Arrow" type="Polygon2D" unique_id=730602057]
+color = Color(0.5660922, 1.7688051e-06, 3.3691526e-07, 1)
+polygon = PackedVector2Array(96, 0, 32, -64, 32, -32, -64, -32, -64, 32, 32, 32, 32, 64)
+script = ExtResource("1_15gro")

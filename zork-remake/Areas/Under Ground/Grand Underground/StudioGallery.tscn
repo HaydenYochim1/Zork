@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://df86u7a214rg2" path="res://Objects/MovingCamera.tscn" id="4_cqx1s"]
 [ext_resource type="PackedScene" uid="uid://bfkcesxh65oc" path="res://Objects/portal.tscn" id="5_3yb2a"]
 [ext_resource type="Script" uid="uid://dc7mdh5im22l8" path="res://Code/ItemManager.gd" id="6_aq5we"]
-[ext_resource type="Texture2D" uid="uid://cncw4vc7y2xwt" path="res://Assets/painting.png" id="7_1glnj"]
+[ext_resource type="PackedScene" uid="uid://c7ro6vn3jlb1e" path="res://Objects/Arrow.tscn" id="8_1glnj"]
 [ext_resource type="Script" uid="uid://clp2akdy0b45e" path="res://Code/Trophy.gd" id="8_uejh3"]
 
 [node name="Node2D" type="Node2D" unique_id=1644618302]
@@ -18,6 +18,7 @@ tile_map_data = PackedByteArray("AAD0//z/AAABAAAAAAD0//3/AAABAAAAAAD0//7/AAABAAA
 tile_set = ExtResource("1_guifi")
 
 [node name="Player" parent="." unique_id=1235451594 instance=ExtResource("3_ypdri")]
+z_index = 1
 position = Vector2(397, 1017)
 
 [node name="Camera" parent="." unique_id=1694891149 node_paths=PackedStringArray("player") instance=ExtResource("4_cqx1s")]
@@ -49,7 +50,18 @@ color = Color(0, 0, 0, 1)
 
 [node name="Painting" type="Sprite2D" parent="." unique_id=173292360]
 position = Vector2(-192, 608)
-texture = ExtResource("7_1glnj")
 script = ExtResource("8_uejh3")
 id = 103
 image_path = "res://Assets/painting.png"
+
+[node name="Arrow" parent="." unique_id=730602057 instance=ExtResource("8_1glnj")]
+position = Vector2(448, 832)
+rotation = -2.766831
+
+[node name="Arrow2" parent="." unique_id=2075191957 instance=ExtResource("8_1glnj")]
+position = Vector2(-32, 448)
+rotation = -1.5079507
+
+[node name="Arrow3" parent="." unique_id=1572950376 instance=ExtResource("8_1glnj")]
+position = Vector2(0, -32)
+rotation = 3.182786
