@@ -19,3 +19,10 @@ func _process(delta: float) -> void:
 	var end_message = get_node("../EndMessage")
 	if fading:
 		end_message.modulate.a = move_toward(end_message.modulate.a, 1, delta)
+		if Input.is_action_pressed("reset"):
+			if FileAccess.file_exists("user://savedata.tres"):
+				DirAccess.remove_absolute("user://savedata.tres")
+			
+			Global.inventory = null
+			get_tree().change_scene_to_file("res://Areas/Above Ground/White House Outside.tscn")
+			
