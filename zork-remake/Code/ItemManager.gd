@@ -21,7 +21,9 @@ var items: Dictionary = {
 	114: Trophy.new("res://Assets/jeweled_scarab.png"),
 	115: Trophy.new("res://Assets/emerald.png"),
 	116: Trophy.new("res://Assets/coin_bag.png"),
-	117: Trophy.new("res://Assets/silver_chalice.png")
+	117: Trophy.new("res://Assets/silver_chalice.png"),
+	118: Trophy.new("res://Assets/jeweled_egg.png"),
+	119: Trophy.new("res://Assets/crystal_skull.png")
 }
 
 var item_names: Dictionary = {
@@ -44,7 +46,9 @@ var item_names: Dictionary = {
 	114: "Jeweled Scarab",
 	115: "Large Emerald",
 	116: "Bag of Coins",
-	117: "Silver Chalice"
+	117: "Silver Chalice",
+	118: "Jewel-Encrusted Egg",
+	119: "Crystal Skull"
 }
 	
 func load_items() -> void:
