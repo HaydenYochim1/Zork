@@ -7,8 +7,6 @@ enum PlayerFacingDecrection {
 	WEST = 3
 }
 
-
-
 var defult_player_spawn:= Vector2.ZERO
 
 # The players spwan location and facing direction in the map when loaded.

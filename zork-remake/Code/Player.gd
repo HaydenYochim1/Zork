@@ -5,6 +5,7 @@ class_name Player extends CharacterBody2D
 @export var friction := 2000.0
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
+
 # I feel like we will eventually need a variable to prevent moving
 # for when your in the inventory for example. 
 var can_move = true
